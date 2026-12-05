@@ -1,0 +1,67 @@
+### model_training.py output->
+
+Training samples: 569 | Testing samples: 143
+
+--- Random Forest Results ---
+Accuracy: 0.5664
+Classification Report:
+               precision    recall  f1-score   support
+
+           0       0.76      0.53      0.63        98
+           1       0.39      0.64      0.48        45
+
+    accuracy                           0.57       143
+   macro avg       0.58      0.59      0.55       143
+weighted avg       0.65      0.57      0.58       143
+
+--- Top Predictive Features (Random Forest) ---
+Net Daily Intake           0.242397
+Children in CBP custody    0.159249
+Intake_Lag_1               0.137472
+Children in HHS Care       0.090192
+Rolling_7_Load             0.073385
+Total System Load          0.064708
+Load_Lag_1                 0.064180
+Load_Lag_3                 0.059964
+Load_Lag_7                 0.056212
+Day_of_Week                0.052240
+dtype: float64
+
+--- Model Comparison Summary ---
+Logistic Regression Accuracy : 0.5524
+Random Forest Accuracy       : 0.5664
+XGBoost Accuracy             : 0.5944
+
+
+### inspect_model.py output->
+
+Model Type: <class 'sklearn.ensemble._forest.RandomForestClassifier'>
+Number of Trees: 100
+Max Depth: 8
+Expected Features: ['Total System Load', 'Children in CBP custody', 'Children in HHS Care', 'Net Daily Intake', 'Load_Lag_1', 'Load_Lag_3', 'Load_Lag_7', 'Intake_Lag_1', 'Rolling_7_Load', 'Day_of_Week']
+
+--- Feature Importances ---
+Net Daily Intake           0.242397
+Children in CBP custody    0.159249
+Intake_Lag_1               0.137472
+Children in HHS Care       0.090192
+Rolling_7_Load             0.073385
+Total System Load          0.064708
+Load_Lag_1                 0.064180
+Load_Lag_3                 0.059964
+Load_Lag_7                 0.056212
+Day_of_Week                0.052240
+dtype: float64
+
+### evaluate_cm.py output->
+
+--- Random Forest Confusion Matrix ---
+[[52 46]
+ [16 29]]
+
+True Negatives  (Predicted Relief, Actual Relief)   : 52
+False Positives (Predicted Backlog, Actual Relief)  : 46
+False Negatives (Predicted Relief, Actual Backlog)  : 16
+True Positives  (Predicted Backlog, Actual Backlog) : 29
+
+# image graph saved in rf_confusion_matrix.png
