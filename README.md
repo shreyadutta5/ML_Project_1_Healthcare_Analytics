@@ -1,7 +1,6 @@
-# Live Dashboard : Interactive App view
-https://health-care-load-analytics.streamlit.app/
-
 # System Capacity & Care Load Analytics
+
+**Live Interactive Dashboard:** [View App](https://health-care-load-analytics.streamlit.app)
 
 An end-to-end data analytics and machine learning application designed to monitor daily operational capacity, track custody distribution between Customs and Border Protection (CBP) and Health and Human Services (HHS) Care, and forecast next-day system backlog strain for Unaccompanied Children.
 
@@ -21,7 +20,7 @@ Operational bottlenecks occur when daily child apprehensions (inflow) consistent
 ## Repository Structure
 
 ```text
-Project_1_Healthcare_Analytics/
+ML_Project_1_Healthcare_Analytics/
 ├── data_pipeline.py                 # Cleans raw data, enforces schema, and creates cleaned_care_load_data.csv
 ├── model_training.py                # Engineers lag features, trains Logistic Regression, Random Forest & XGBoost
 ├── evaluate_cm.py                   # Generates test-set confusion matrices for both models inside images/
@@ -31,8 +30,6 @@ Project_1_Healthcare_Analytics/
 ├── xgboost_backlog_model.pkl        # Serialized XGBoost advanced classifier
 ├── images/
 │   ├── rf_confusion_matrix.png      # Random Forest chronological test confusion matrix
-│   ├── xgb_confusion_matrix.png     # XGBoost chronological test confusion matrix
-│   ├── dashboard_overview.png       # Screenshot of KPI cards and trend visualizations
-│   └── ml_forecast_simulator.png    # Screenshot of live forecast, What-If simulator & feature importance
+│   └── xgb_confusion_matrix.png     # XGBoost chronological test confusion matrix
 ├── requirements.txt                 # Python dependencies
 └── README.md                        # Project documentation
