@@ -91,11 +91,11 @@ risk_banner(high_risk_models)
 st.divider()
 left, right = st.columns(2)
 with left:
-    st.plotly_chart(load_trend_chart(filtered_df), use_container_width=True)
+    st.plotly_chart(load_trend_chart(filtered_df), width="stretch")
 with right:
-    st.plotly_chart(custody_chart(filtered_df), use_container_width=True)
+    st.plotly_chart(custody_chart(filtered_df), width="stretch")
 
-st.plotly_chart(flow_chart(filtered_df), use_container_width=True)
+st.plotly_chart(flow_chart(filtered_df), width="stretch")
 
 st.caption(
     "Data source: cleaned_care_load_data.csv · Models trained on a chronological "

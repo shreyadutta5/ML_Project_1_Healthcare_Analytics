@@ -43,10 +43,10 @@ st.divider()
 # Charts
 # -----------------------------------------------------------------------------
 st.subheader("Custody Breakdown: CBP vs. HHS Care")
-st.plotly_chart(custody_chart(filtered_df), use_container_width=True)
+st.plotly_chart(custody_chart(filtered_df), width="stretch")
 
 st.subheader("Daily Inflow vs. Outflow")
-st.plotly_chart(flow_chart(filtered_df), use_container_width=True)
+st.plotly_chart(flow_chart(filtered_df), width="stretch")
 
 st.subheader("Average Load by Day of Week")
 dff = filtered_df.copy()
@@ -73,4 +73,4 @@ top_days = (
     .sort_values("Date", ascending=False)
 )
 top_days["Date"] = top_days["Date"].dt.date
-st.dataframe(top_days, use_container_width=True, hide_index=True)
+st.dataframe(top_days, width="stretch", hide_index=True)

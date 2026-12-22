@@ -131,5 +131,5 @@ st.divider()
 # -----------------------------------------------------------------------------
 st.subheader(f"Feature Importance ({selected_model_name})")
 st.plotly_chart(
-    importance_chart(active_model, FEATURES), use_container_width=True
+    importance_chart(active_model, FEATURES), width="stretch"
 )

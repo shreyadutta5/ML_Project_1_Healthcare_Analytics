@@ -29,7 +29,7 @@ st.subheader(f"Records: {len(filtered_df):,}")
 
 display_df = filtered_df.sort_values("Date", ascending=False).copy()
 display_df["Date"] = display_df["Date"].dt.date
-st.dataframe(display_df, use_container_width=True, hide_index=True)
+st.dataframe(display_df, width="stretch", hide_index=True)
 
 st.divider()
 csv_bytes = filtered_df.to_csv(index=False).encode("utf-8")
@@ -38,5 +38,5 @@ st.download_button(
     data=csv_bytes,
     file_name="filtered_care_load_data.csv",
     mime="text/csv",
-    use_container_width=True,
+    width="stretch",
 )

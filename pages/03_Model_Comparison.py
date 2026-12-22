@@ -51,7 +51,7 @@ for name, model in models.items():
             "F1 Score": f"{f1_score(y_test, preds, zero_division=0) * 100:.1f}%",
         }
     )
-st.dataframe(pd.DataFrame(metric_rows), use_container_width=True, hide_index=True)
+st.dataframe(pd.DataFrame(metric_rows), width="stretch", hide_index=True)
 
 st.caption(
     "Chronological 80/20 split: models train on the older 80% of records and are "
@@ -66,10 +66,10 @@ st.subheader("Confusion Matrices (Test Set)")
 cm_left, cm_right = st.columns(2)
 with cm_left:
     st.subheader("Random Forest")
-    st.image(str(IMAGES_DIR / "rf_confusion_matrix.png"), use_container_width=True)
+    st.image(str(IMAGES_DIR / "rf_confusion_matrix.png"), width="stretch")
 with cm_right:
     st.subheader("XGBoost")
-    st.image(str(IMAGES_DIR / "xgb_confusion_matrix.png"), use_container_width=True)
+    st.image(str(IMAGES_DIR / "xgb_confusion_matrix.png"), width="stretch")
 
 # -----------------------------------------------------------------------------
 # Feature importance, side by side
@@ -80,10 +80,10 @@ imp_left, imp_right = st.columns(2)
 with imp_left:
     st.plotly_chart(
         importance_chart(models["Random Forest (Baseline)"], FEATURES),
-        use_container_width=True,
+        width="stretch",
     )
 with imp_right:
     st.plotly_chart(
         importance_chart(models["XGBoost (Advanced)"], FEATURES),
-        use_container_width=True,
+        width="stretch",
     )

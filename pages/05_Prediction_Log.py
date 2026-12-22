@@ -19,7 +19,7 @@ if not log:
 else:
     log_df = pd.DataFrame(log)
     st.subheader(f"Logged Simulations: {len(log_df)}")
-    st.dataframe(log_df.iloc[::-1], use_container_width=True, hide_index=True)
+    st.dataframe(log_df.iloc[::-1], width="stretch", hide_index=True)
 
     csv_bytes = log_df.to_csv(index=False).encode("utf-8")
     st.download_button(
@@ -27,9 +27,9 @@ else:
         data=csv_bytes,
         file_name="prediction_log.csv",
         mime="text/csv",
-        use_container_width=True,
+        width="stretch",
     )
 
-    if st.button("🗑️ Clear Log", use_container_width=True):
+    if st.button("🗑️ Clear Log", width="stretch"):
         st.session_state.prediction_log = []
         st.rerun()
